@@ -1,3 +1,4 @@
+import { backupLead } from './leadBackup';
 // Form submission: every form posts multipart/form-data to the Cloudflare
 // Pages Function at /api/submit (functions/api/submit.js), which emails the
 // lead through Resend. PUBLIC_FORM_ENDPOINT can override the endpoint.
@@ -18,6 +19,14 @@ export async function submitForm(kind: string, data: FormData): Promise<void> {
   data.set('page', location.pathname);
   data.set('_t', String(STARTED));
   data.delete('files'); // attachments are not emailed
+  // Independent lead backup copy (fire-and-forget), before the /api/submit path. Honeypot-filled (bot) posts skipped.
+  try {
+    const bk: Record<string, string> = {};
+    data.forEach((v, k) => { if (typeof v === 'string') bk[k] = v; });
+    if (!bk.website) backupLead(kind, bk);
+  } catch {
+    // never block the normal submit
+  }
   const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`Form endpoint returned ${res.status}`);
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
