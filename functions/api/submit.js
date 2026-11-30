@@ -15,7 +15,14 @@
  *
  * Env: RESEND_API_KEY (secret). If it is missing or the send fails, this
  * returns an error so the front end does not show success.
+ *
+ * Housecall Pro: each real (non-spam) lead is also pushed into HCP as a
+ * customer + lead (functions/_lib/hcp.js), in the background via waitUntil.
+ * HCP problems never block or fail the email. Needs HCP_API_KEY (secret);
+ * without it the push is skipped.
  */
+
+import { pushLeadToHcp } from '../_lib/hcp.js';
 
 const LIVE_HOSTS = new Set(['bcsplumber.com', 'www.bcsplumber.com']);
 const CLIENT_TO = ['jordan@jbgplumbingtx.com', 'brad@jbgplumbingtx.com'];
@@ -105,7 +112,7 @@ function buildEmail(data, kind, isTest) {
   return { subject, html, text };
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!sameOrigin(request)) return json(403, { error: 'forbidden' });
 
   let data;
@@ -128,9 +135,16 @@ export async function onRequestPost({ request, env }) {
   if (!phone && !email) return json(400, { error: 'missing_fields' });
   if (email && !EMAIL_RE.test(email)) return json(400, { error: 'invalid_email' });
 
+  const isLive = LIVE_HOSTS.has(new URL(request.url).hostname);
+
+  // Housecall Pro lead, in the background. Never blocks or fails the email.
+  if (env.HCP_API_KEY) {
+    const hcpTask = pushLeadToHcp({ env, data, kind, formName: FORM_NAMES[kind] || 'Website form', isLive }).catch(() => {});
+    if (typeof waitUntil === 'function') waitUntil(hcpTask);
+  }
+
   if (!env.RESEND_API_KEY) return json(503, { error: 'email_not_configured' });
 
-  const isLive = LIVE_HOSTS.has(new URL(request.url).hostname);
   const { subject, html, text } = buildEmail(data, kind, !isLive);
   const payload = isLive
     ? { from: MAIL_FROM, to: CLIENT_TO, bcc: [INTERNAL_COPY], subject, html, text }
