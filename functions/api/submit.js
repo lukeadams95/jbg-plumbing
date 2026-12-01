@@ -4,8 +4,8 @@
  * Delivers JBG Plumbing website form requests (contact, CTA band, quote)
  * through Resend.
  *   From: JBG Plumbing Website <leads@newleadrelay.com>
- *   Live site (bcsplumber.com): to jordan@, brad@jbgplumbingtx.com, and dispatch@bcsplumber.com,
- *     bcc our internal lead backup.
+ *   Live site (bcsplumber.com): to jordan@, brad@jbgplumbingtx.com, and dispatch@bcsplumber.com
+ *     (no BCC).
  *   Any other host (pages.dev previews): internal backup address ONLY, so
  *     tests never reach the client.
  * The request body is never used for to, cc, bcc, or from.
@@ -147,7 +147,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const { subject, html, text } = buildEmail(data, kind, !isLive);
   const payload = isLive
-    ? { from: MAIL_FROM, to: CLIENT_TO, bcc: [INTERNAL_COPY], subject, html, text }
+    ? { from: MAIL_FROM, to: CLIENT_TO, subject, html, text }
     : { from: MAIL_FROM, to: [INTERNAL_COPY], subject, html, text };
   if (email) payload.reply_to = email;
 
