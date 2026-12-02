@@ -4,7 +4,7 @@
  * Delivers JBG Plumbing website form requests (contact, CTA band, quote)
  * through Resend.
  *   From: JBG Plumbing Website <leads@newleadrelay.com>
- *   Live site (bcsplumber.com): to jordan@, brad@jbgplumbingtx.com, and dispatch@bcsplumber.com
+ *   Live site (bcsplumber.com): to jordan@, brad@jbgplumbingtx.com, and dispatch@jbgplumbingtx.com
  *     (no BCC).
  *   Any other host (pages.dev previews): internal backup address ONLY, so
  *     tests never reach the client.
@@ -25,7 +25,7 @@
 import { pushLeadToHcp } from '../_lib/hcp.js';
 
 const LIVE_HOSTS = new Set(['bcsplumber.com', 'www.bcsplumber.com']);
-const CLIENT_TO = ['jordan@jbgplumbingtx.com', 'brad@jbgplumbingtx.com', 'dispatch@bcsplumber.com'];
+const CLIENT_TO = ['jordan@jbgplumbingtx.com', 'brad@jbgplumbingtx.com', 'dispatch@jbgplumbingtx.com'];
 const INTERNAL_COPY = 'lwa.assistant@mail.grokbot.com';
 const MAIL_FROM = 'JBG Plumbing Website <leads@newleadrelay.com>';
 
