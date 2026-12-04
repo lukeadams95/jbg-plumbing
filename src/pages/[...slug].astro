@@ -4,8 +4,9 @@ import { PAGE_PATH, type PageKey } from '../data/vals';
 import { PAGE_COMPONENTS as GENERATED } from '../components/generated/pages/index';
 import BookingConfirmed from '../components/pages/BookingConfirmed.astro';
 import Blog from '../components/pages/Blog.astro';
+import Dispatch from '../components/pages/Dispatch.astro';
 
-const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog };
+const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch };
 
 export function getStaticPaths() {
   return (Object.entries(PAGE_PATH) as [PageKey, string][]).map(([page, path]) => ({
