@@ -9,7 +9,7 @@ export type PageKey =
   | 'home' | 'about' | 'locations' | 'projects' | 'quote' | 'reviews' | 'services'
   | 'grease' | 'expansion' | 'backflow' | 'boilers' | 'gasline' | 'sump'
   | 'heaters' | 'sewer' | 'leak' | 'pressure' | 'toilets'
-  | 'contact' | 'terms' | 'privacy' | 'thanks' | 'booked';
+  | 'contact' | 'terms' | 'privacy' | 'thanks' | 'booked' | 'blog';
 
 export const BOOK_URL = 'https://book.housecallpro.com/book/JBG-Plumbing/4e36de049beb46bc86918c304ca376cb';
 
@@ -38,6 +38,7 @@ export const PAGE_PATH: Record<PageKey, string> = {
   privacy: '/privacy-policy/',
   thanks: '/thank-you/',
   booked: '/booking-confirmed/',
+  blog: '/blog/',
 };
 
 const SERVICE_PAGES: PageKey[] = ['services', 'grease', 'expansion', 'backflow', 'boilers', 'gasline', 'sump', 'heaters', 'sewer', 'leak', 'pressure', 'toilets'];

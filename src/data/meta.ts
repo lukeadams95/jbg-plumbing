@@ -25,6 +25,7 @@ export const TITLES: Record<PageKey, string> = {
   privacy: 'Privacy Policy',
   thanks: 'Thank You',
   booked: 'Booking Confirmed',
+  blog: 'Plumbing Tips & News',
 };
 
 export const pageTitle = (p: PageKey) => (p === 'home' ? TITLES.home : `${TITLES[p]} | JBG Commercial Plumbing`);
