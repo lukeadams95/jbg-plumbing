@@ -7,7 +7,6 @@
 /commercial-plumber-services/sump-pump-repair-college-station-tx-bryan/ /sump-pump-repair/ 301
 /commercial-plumber-services/boiler-installation/ /boiler-installation/ 301
 /commercial-plumber-services/gas-line-installation/ /gas-line-installation/ 301
-/commercial-plumber-services/* /services/ 301
 /sump-pumps-college-station-tx-bryan-2/ /sump-pump-repair/ 301
 /sump-pumps-college-station-tx-bryan/ /sump-pump-repair/ 301
 /testimonials/ /reviews/ 301
@@ -15,12 +14,9 @@
 /latest-from-jbg/backflow-testing/ /backflow-testing/ 301
 /latest-from-jbg/commercial-build-out-plumbing/ /projects/ 301
 /latest-from-jbg/ / 301
-/latest-from-jbg/* / 301
 /projects/commercial-plumbing-projects/ /projects/ 301
 /locations/texas/ /locations/ 301
-/locations/texas/* /locations/ 301
 /locations/louisiana/ /locations/ 301
-/locations/louisiana/* /locations/ 301
 /sitemap_index.xml /sitemap.xml 301
 /page-sitemap.xml /sitemap.xml 301
 /post-sitemap.xml /sitemap.xml 301
@@ -82,7 +78,6 @@
 /residential/home-maintenance-program-college-station-bryan /services/ 301
 /residential/ /services/ 301
 /residential /services/ 301
-/residential/* /services/ 301
 
 # /commercial/* was not in the Wayback crawl as a folder, but the path 404s live.
 # Related old commercial service URLs (not under /commercial/) also 404, so they are included.
@@ -92,7 +87,6 @@
 /commercial-gasline-installation /gas-line-installation/ 301
 /commercial/ /services/ 301
 /commercial /services/ 301
-/commercial/* /services/ 301
 
 # Sitelink targets that 404'd after launch (added 2026-11-24, Ads URL list).
 # /septic-tank-cleaning/ is replaced by the sewer/drain/septic service page.
@@ -101,3 +95,61 @@
 /septic-tank-cleaning /services/sewer-drain-septic/ 301
 /after-hours-request/ /contact-us/ 301
 /after-hours-request /contact-us/ 301
+
+# 404 cleanup (2026-12-04, Luke same-day ask): every remaining old URL that 404d.
+# Sources: GSC performance Nov 1-Dec 4, old WP sitemaps (Wayback), Wayback CDX, live crawl, call-drop handoff.
+# Map: /home/box/shared/handoffs/manager/jbg-404-redirect-map-2026-12-04.csv
+/4-common-commercial-plumbing-issues-and-how-we-solve-them/ /services/ 301
+/4-common-commercial-plumbing-issues-and-how-we-solve-them /services/ 301
+/apartment-plumbing-assessment/ /services/ 301
+/apartment-plumbing-assessment /services/ 301
+/boil-water-notice-bryan-college-station-texas-2021/ /services/water-pressure-filtration/ 301
+/boil-water-notice-bryan-college-station-texas-2021 /services/water-pressure-filtration/ 301
+/la-salle-fountain-to-be-replaced/ /projects/ 301
+/la-salle-fountain-to-be-replaced /projects/ 301
+/remodeling-master-bathroom-feb-3-2021/ /projects/ 301
+/remodeling-master-bathroom-feb-3-2021 /projects/ 301
+/small-facility-plumbing-feb-10th2021/ /projects/ 301
+/small-facility-plumbing-feb-10th2021 /projects/ 301
+/local-plumbing-company-offering-free-pipe-insulation-equipment-following-freeze-warning/ /services/leak-detection-pipe-repair/ 301
+/local-plumbing-company-offering-free-pipe-insulation-equipment-following-freeze-warning /services/leak-detection-pipe-repair/ 301
+/local-plumbing-company-offering-free-pipe-insulation-equipment-following-winter-storm/ /services/leak-detection-pipe-repair/ 301
+/local-plumbing-company-offering-free-pipe-insulation-equipment-following-winter-storm /services/leak-detection-pipe-repair/ 301
+/winter-weather-tips/ /services/leak-detection-pipe-repair/ 301
+/winter-weather-tips /services/leak-detection-pipe-repair/ 301
+/winter-weather-tips-2021/ /services/leak-detection-pipe-repair/ 301
+/winter-weather-tips-2021 /services/leak-detection-pipe-repair/ 301
+/plumber-college-station/ /locations/ 301
+/plumber-college-station /locations/ 301
+/service-plans/ /services/ 301
+/service-plans /services/ 301
+/plumbing-tips/ /blog/ 301
+/plumbing-tips /blog/ 301
+/author/jbgplumbingtx/ /blog/ 301
+/author/jbgplumbingtx /blog/ 301
+/category/safety/ /blog/ 301
+/category/safety /blog/ 301
+/category/press-release/ /blog/ 301
+/category/press-release /blog/ 301
+/category/commercial-plumbing/ /services/ 301
+/category/commercial-plumbing /services/ 301
+/category/plumbing-estimate/ /quote-request/ 301
+/category/plumbing-estimate /quote-request/ 301
+/about-us.html /about-us/ 301
+/contact-us.html /contact-us/ 301
+/services.html /services/ 301
+/home.html / 301
+/avia_framework_post-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/portfolio-sitemap.xml /sitemap.xml 301
+
+# Splat (dynamic) rules last: Cloudflare Pages counts every rule after the first splat as dynamic (max 100).
+# Exact rules above always win; these only catch leftover paths in old folders.
+/commercial-plumber-services/* /services/ 301
+/latest-from-jbg/* / 301
+/locations/texas/* /locations/ 301
+/locations/louisiana/* /locations/ 301
+/residential/* /services/ 301
+/commercial/* /services/ 301
+/category/* /blog/ 301
+/author/* /blog/ 301
