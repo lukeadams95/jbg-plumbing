@@ -87,7 +87,9 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   const href = a.getAttribute('href') ?? '';
   const common = { link_url: a.href, link_location: linkLocation(a), page_path: location.pathname, transport_type: 'beacon' };
-  if (/^https:\/\/book\.housecallpro\.com\//.test(a.href)) {
+  if (href === '/dispatch/' || href === '/dispatch') {
+    gtag('event', 'dispatch_button_click', common);
+  } else if (/^https:\/\/book\.housecallpro\.com\//.test(a.href)) {
     gtag('event', 'generate_lead', { method: 'housecallpro_booking', ...common });
   } else if (href.startsWith('tel:')) {
     gtag('event', 'phone_call_click', { phone_number: href.slice(4), ...common });
