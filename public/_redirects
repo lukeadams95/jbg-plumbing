@@ -7,7 +7,6 @@
 /commercial-plumber-services/sump-pump-repair-college-station-tx-bryan/ /sump-pump-repair/ 301
 /commercial-plumber-services/boiler-installation/ /boiler-installation/ 301
 /commercial-plumber-services/gas-line-installation/ /gas-line-installation/ 301
-/commercial-plumber-services/* /services/ 301
 /sump-pumps-college-station-tx-bryan-2/ /sump-pump-repair/ 301
 /sump-pumps-college-station-tx-bryan/ /sump-pump-repair/ 301
 /testimonials/ /reviews/ 301
@@ -15,12 +14,9 @@
 /latest-from-jbg/backflow-testing/ /backflow-testing/ 301
 /latest-from-jbg/commercial-build-out-plumbing/ /projects/ 301
 /latest-from-jbg/ / 301
-/latest-from-jbg/* / 301
 /projects/commercial-plumbing-projects/ /projects/ 301
 /locations/texas/ /locations/ 301
-/locations/texas/* /locations/ 301
 /locations/louisiana/ /locations/ 301
-/locations/louisiana/* /locations/ 301
 /sitemap_index.xml /sitemap.xml 301
 /page-sitemap.xml /sitemap.xml 301
 /post-sitemap.xml /sitemap.xml 301
@@ -82,7 +78,6 @@
 /residential/home-maintenance-program-college-station-bryan /services/ 301
 /residential/ /services/ 301
 /residential /services/ 301
-/residential/* /services/ 301
 
 # /commercial/* was not in the Wayback crawl as a folder, but the path 404s live.
 # Related old commercial service URLs (not under /commercial/) also 404, so they are included.
@@ -92,7 +87,6 @@
 /commercial-gasline-installation /gas-line-installation/ 301
 /commercial/ /services/ 301
 /commercial /services/ 301
-/commercial/* /services/ 301
 
 # Sitelink targets that 404'd after launch (added 2026-11-24, Ads URL list).
 # /septic-tank-cleaning/ is replaced by the sewer/drain/septic service page.
@@ -148,5 +142,14 @@
 /avia_framework_post-sitemap.xml /sitemap.xml 301
 /category-sitemap.xml /sitemap.xml 301
 /portfolio-sitemap.xml /sitemap.xml 301
+
+# Splat (dynamic) rules last: Cloudflare Pages counts every rule after the first splat as dynamic (max 100).
+# Exact rules above always win; these only catch leftover paths in old folders.
+/commercial-plumber-services/* /services/ 301
+/latest-from-jbg/* / 301
+/locations/texas/* /locations/ 301
+/locations/louisiana/* /locations/ 301
+/residential/* /services/ 301
+/commercial/* /services/ 301
 /category/* /blog/ 301
 /author/* /blog/ 301
