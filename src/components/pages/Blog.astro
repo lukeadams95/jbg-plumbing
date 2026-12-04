@@ -1,0 +1,28 @@
+---
+import { type PageKey } from '../../data/vals';
+import { publishedPosts, fmtDate } from '../../data/blog';
+interface Props { page: PageKey }
+const posts = publishedPosts();
+---
+<section style="position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;background:#716558;color:#fff;padding:60px 20px">
+  <div style="position:relative;width:100%;max-width:1240px;margin:0 auto">
+    <h1 style="margin:0;font-size:clamp(40px,6vw,80px);line-height:1;font-weight:900;color:#fff">Plumbing Tips &amp; News</h1>
+    <div style="width:60px;height:4px;background:#BD1E2D;margin-top:20px"></div>
+    <p style="margin:20px 0 0;max-width:820px;font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:#fff">Practical plumbing advice for homes and businesses in Bryan, College Station and the Brazos Valley.</p>
+  </div>
+</section>
+<section style="background:#fff;padding:clamp(48px,6vw,90px) 20px">
+  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+    {posts.length === 0 && (
+      <p style="margin:0;font-size:18px;color:#3A3530">New articles are on the way. In the meantime, see our <a href="/services/" style="color:#BD1E2D;font-weight:700">plumbing services</a> or <a href="/contact-us/" style="color:#BD1E2D;font-weight:700">contact us</a>. We answer the phone 24/7 at <a href="tel:9797774420" style="color:#BD1E2D;font-weight:700">(979) 777-4420</a>.</p>
+    )}
+    {posts.map((p) => (
+      <article style="border-bottom:1px solid #E6E0DA;padding-bottom:24px">
+        <div style="font-size:14px;color:#716558;font-weight:700">{fmtDate(p.date)}</div>
+        <h2 style="margin:6px 0 8px;font-size:26px;line-height:1.25;font-weight:900"><a href={`/blog/${p.slug}/`} style="color:#2B2622;text-decoration:none">{p.title}</a></h2>
+        <p style="margin:0 0 10px;font-size:17px;color:#3A3530">{p.description}</p>
+        <a href={`/blog/${p.slug}/`} style="color:#BD1E2D;font-weight:800">Read more</a>
+      </article>
+    ))}
+  </div>
+</section>
