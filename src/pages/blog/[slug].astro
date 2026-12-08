@@ -18,7 +18,7 @@ const ld = {
   publisher: { '@type': 'Organization', name: 'JBG Plumbing' },
 };
 ---
-<Layout page="blog" title={`${post.title} | JBG Commercial Plumbing`}>
+<Layout page="blog" title={post.seoTitle ?? `${post.title} | JBG Commercial Plumbing`} description={post.metaDescription}>
   <section style="background:#716558;color:#fff;padding:56px 20px">
     <div style="max-width:900px;margin:0 auto">
       <div style="font-size:14px;font-weight:700;opacity:.9">{fmtDate(post.date)}</div>

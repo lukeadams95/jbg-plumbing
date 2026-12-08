@@ -9,8 +9,8 @@ import MobileCallBar from '../components/generated/MobileCallBar.astro';
 import { NO_CTA, type PageKey } from '../data/vals';
 import { pageTitle } from '../data/meta';
 
-interface Props { page: PageKey; title?: string; noindex?: boolean }
-const { page, title, noindex } = Astro.props;
+interface Props { page: PageKey; title?: string; description?: string; noindex?: boolean }
+const { page, title, description, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // GA4 Measurement ID (JBG Plumbing property 565708776, stream 16401960953).
 // Leave empty to ship no analytics tag.
@@ -25,6 +25,7 @@ const GA_HOSTS = ['bcsplumber.com'];
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title ?? pageTitle(page)}</title>
+  {description && <meta name="description" content={description} />}
   {!noindex && page !== 'booked' && page !== 'dispatch' && <link rel="canonical" href={canonical} />}
   <link rel="icon" href="/uploads/JBG-logo1.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
