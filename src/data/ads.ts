@@ -8,4 +8,4 @@ export const LEAD_LABEL = '';
 // Number Google swaps for ad visitors. Must match the on-page format "(979) 777-4420".
 export const CALL_NUMBER = '(979) 777-4420';
 // Non-ad visitors load the Ads tag on first interaction, or after this many ms, whichever is first.
-export const ADS_FALLBACK_MS = 3500;
+export const ADS_FALLBACK_MS = 8000;
