@@ -16,7 +16,7 @@ npm run preview
 
 | Path | What it is |
 | --- | --- |
-| `tools/convert.mjs` | Converts the prototype template into Astro components. Run `npm run convert` after re-exporting the design. |
+| `tools/convert.mjs` | Converts the prototype template into Astro components. Locked behind `--force`; see **Converter lock** below. |
 | `src/components/generated/` | **Generated.** Header, footer, CTA band, mobile call bar and one component per page. Don't hand-edit these: the next conversion overwrites them. |
 | `src/styles/generated.css` | **Generated.** Hover and focus styles from the prototype's `style-hover` / `style-focus`. |
 | `src/data/vals.ts` | Build-time data (nav, service cards, footer menus, review lists, icons). A static port of the prototype's `renderVals()`. |
@@ -35,6 +35,30 @@ npm run preview
 - `isDesktop` / `isMobile` blocks (1080px) and the CTA badge variants (900px) are both rendered, then shown or hidden with media queries.
 - Header dropdowns open on hover or keyboard focus with CSS. The prototype used `mouseenter`.
 - Form validation rules and messages match the prototype's `qSubmit` and `cSubmit`. Successful quote and contact submissions go to `/thank-you/`. The CTA band form shows its inline thank-you.
+
+## Converter lock
+
+Hand edits live in `src/`, including `src/components/generated/`. Many changes since the original
+design conversion (quote links, footer city links, content edits, the hidden call-swap spans) were
+made directly there. `npm run convert` deletes and rewrites `src/components/generated/` and
+`src/styles/generated.css`, so it must not be rerun without checking the diff first.
+
+The converter therefore refuses to run unless it gets an explicit `--force` flag. Without it, it
+exits 1 before writing any files.
+
+To preview what a rerun would change, use a scratch copy:
+
+```sh
+git worktree add /tmp/jbg-convert HEAD
+cd /tmp/jbg-convert && npm ci
+npm run convert -- --force
+git diff -- src/          # review; carry over only intended changes by hand
+```
+
+**Build guard:** `npm run build` runs `astro build` and then `node tools/check-tel-swap.mjs`. The guard
+scans `dist/**/*.html` and fails the build if any `<a href="tel:...">` has no text node containing its
+phone number (visible, or the hidden `<span class="jbg-wcc-sr">(979) 777-4420</span>`), so Google's
+website-call number swap can rewrite every call link's href. The build never runs the converter.
 
 ## Forms
 

@@ -19,7 +19,26 @@ import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'htmlparser2';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = process.argv[2] || join(ROOT, 'design', 'project', 'JBG Homepage.dc.html');
+// Safety lock: src/ holds hand edits made after conversion, and a rerun deletes and rewrites
+// src/components/generated/ (and src/styles/generated.css). Refuse unless --force is passed.
+const ARGS = process.argv.slice(2);
+if (!ARGS.includes('--force')) {
+  console.error([
+    'convert: refusing to run without --force.',
+    '',
+    'Hand edits live in src/ (including src/components/generated/), and rerunning the converter',
+    'deletes and rewrites src/components/generated/ and src/styles/generated.css, overwriting them.',
+    'Run it in a scratch copy and diff the output against src/ first, then rerun with --force',
+    'only if the diff is intended:',
+    '  git worktree add /tmp/jbg-convert HEAD && cd /tmp/jbg-convert && npm ci',
+    '  npm run convert -- --force && git diff -- src/',
+    '',
+    'No files were written.',
+  ].join('\n'));
+  process.exit(1);
+}
+const positional = ARGS.filter((a) => a !== '--force');
+const SRC = positional[0] || join(ROOT, 'design', 'project', 'JBG Homepage.dc.html');
 const OUT = join(ROOT, 'src', 'components', 'generated');
 
 let html = readFileSync(SRC, 'utf8');
