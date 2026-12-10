@@ -27,6 +27,12 @@ export const TITLES: Record<PageKey, string> = {
   booked: 'Booking Confirmed',
   blog: 'Plumbing Tips & News',
   dispatch: 'Request Emergency Dispatch',
+  plumberBryan: 'Plumber in Bryan, TX | 24/7 Emergency Plumbing | JBG Plumbing',
 };
 
-export const pageTitle = (p: PageKey) => (p === 'home' ? TITLES.home : `${TITLES[p]} | JBG Commercial Plumbing`);
+/** Meta descriptions for pages that carry one. */
+export const DESCRIPTIONS: Partial<Record<PageKey, string>> = {
+  plumberBryan: 'Need a plumber in Bryan, TX? JBG Plumbing serves homes and businesses across Bryan and Brazos County with water heaters, leaks, drains, sewer lines and 24/7 emergency service.',
+};
+
+export const pageTitle = (p: PageKey) => (p === 'home' || p === 'plumberBryan' ? TITLES[p] : `${TITLES[p]} | JBG Commercial Plumbing`);
