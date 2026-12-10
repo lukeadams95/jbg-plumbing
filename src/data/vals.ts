@@ -97,6 +97,26 @@ const HOME_IMG: Record<string, string> = {
   'Leak Detection': 'leak-detection-technician.webp',
 };
 
+/** Resized copies (max 800px wide, WebP) of the card photos above, same images; W8 page weight. */
+const OPT_IMG: Record<string, string> = {
+  "backflow-testing.webp": "opt/backflow-testing.webp",
+  "expansion-tank-installation.webp": "opt/expansion-tank-installation.webp",
+  "faucet installation.jpg": "opt/faucet-installation.webp",
+  "grease cleaning (1).webp": "opt/grease-cleaning-1.webp",
+  "leak detection (1).webp": "opt/leak-detection-1.webp",
+  "leak-detection-technician.webp": "opt/leak-detection-technician.webp",
+  "septic tank cleaning (1).webp": "opt/septic-tank-cleaning-1.webp",
+  "slab-leak-repair (1).webp": "opt/slab-leak-repair-1.webp",
+  "sump pump well pump repair.jpg": "opt/sump-pump-well-pump-repair.webp",
+  "toilet installation repair.jpg": "opt/toilet-installation-repair.webp",
+  "video inspection.jpg": "opt/video-inspection.webp",
+  "water filter installation.jpg": "opt/water-filter-installation.webp",
+  "water-heater-installation-repair.webp": "opt/water-heater-installation-repair.webp",
+  "water-pipe-repair-replacement (1).webp": "opt/water-pipe-repair-replacement-1.webp",
+  "water-pressure-repair.webp": "opt/water-pressure-repair.webp",
+  "waterline-replacement-repair (1).webp": "opt/waterline-replacement-repair-1.webp",
+};
+
 const SOCIALS = [
   { name: 'Facebook', short: 'f', href: 'https://www.facebook.com/JBGPlumbingServices' },
   { name: 'X', short: 'X', href: 'https://twitter.com/JBGPlumbing' },
@@ -167,7 +187,7 @@ export function vals(page: PageKey) {
     };
   });
 
-  const imgOf = (label: string, map: Record<string, string>) => (map[label] ? encodeURI('/uploads/' + map[label]) : '');
+  const imgOf = (label: string, map: Record<string, string>) => (map[label] ? encodeURI('/uploads/' + (OPT_IMG[map[label]] ?? map[label])) : '');
   const services = SERVICES.map(([label, ic, href]) => ({
     label, href, cta: 'Learn more →',
     hasImg: !!SERVICE_IMG[label], noImg: !SERVICE_IMG[label],
