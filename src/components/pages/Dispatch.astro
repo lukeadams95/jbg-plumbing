@@ -24,6 +24,10 @@ const HCP_EMBED = `<!--Start of Housecallpro Lead Capture code-->
     <Fragment set:html={HCP_EMBED} />
   </div>
 </section>
+<script is:inline>
+  // Lets /dispatch/sent/ (the HCP lead-form redirect target) count a lead only for visitors who came through this form.
+  try { sessionStorage.setItem('jbg_dispatch_seen', '1'); } catch (e) {}
+</script>
 <style is:global>
   .dispatch-embed #hcp-lead-iframe { display:block; width:100%; min-height:640px; border:none; }
 </style>

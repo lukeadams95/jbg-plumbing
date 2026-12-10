@@ -20,7 +20,14 @@ interface Props { page: PageKey }
   </div>
 </section>
 <script is:inline>
-  if (typeof gtag === 'function') {
-    gtag('event','booking_complete',{method:'housecallpro'});
-  }
+  // booking_complete is fired in the parent page on the HCP redirect (src/scripts/track.ts) and flagged in
+  // sessionStorage. Fire here only if that did not happen (direct redirect), and never twice within 15 minutes.
+  (function () {
+    var k = 'jbg_bc', t = 0;
+    try { t = Number(sessionStorage.getItem(k)) || 0; } catch (e) {}
+    if (Date.now() - t < 15 * 60 * 1000) return;
+    if (typeof gtag !== 'function') return;
+    try { sessionStorage.setItem(k, String(Date.now())); } catch (e) {}
+    gtag('event', 'booking_complete', { method: 'housecallpro' });
+  })();
 </script>
