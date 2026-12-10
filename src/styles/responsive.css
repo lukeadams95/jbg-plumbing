@@ -102,3 +102,7 @@ header a[aria-label^="24/7 emergency"]:hover { background: #9E1824 !important; c
 @media (max-width: 939px) {
   .hcp-booking-frame { height: 620px; }
 }
+
+/* Homepage hero: "Book Online" jump button, mobile/stacked layout only (the booking card sits below the copy). */
+.hero-book-m { display: none; order: -1; }
+@media (max-width: 939px) { .hero-book-m { display: inline-flex; } }

@@ -2,6 +2,7 @@
 // (renderVals() in project/JBG Homepage.dc.html). Hooks are data-* attributes
 // emitted by tools/convert.mjs.
 import { submitForm } from './forms';
+import { trackHcpBookingComplete } from './track';
 
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel) as NodeListOf<T>);
 
@@ -64,7 +65,9 @@ if (hcpFrame) {
     if (e.origin !== HCP_ORIGIN) return;
     if (e.data === 'hcp:iframe-loaded' || e.data === 'hcp:close') openHcp();
     if (e.data && typeof e.data === 'object' && e.data.type === 'hcp:redirect' && typeof e.data.url === 'string') {
-      location.href = e.data.url;
+      // A booking finished in the iframe: HCP sends this once, right before the confirmation redirect.
+      const url = e.data.url;
+      trackHcpBookingComplete(() => { location.href = url; });
     }
   });
 }
