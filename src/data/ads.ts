@@ -2,7 +2,7 @@
 export const AW_ID = 'AW-942301411';
 // Website call conversion label ("Calls from website" action). Ads team supplies it.
 // Empty = the call-forwarding config is simply not emitted (nothing renders on any page).
-export const CALL_LABEL = '';
+export const CALL_LABEL = '3iDcCNv0y8kdEOPBqcED';
 // Optional Ads conversion label for a website lead (form / HCP booking). Empty = not sent.
 export const LEAD_LABEL = '';
 // Number Google swaps for ad visitors. Must match the on-page format "(979) 777-4420".
