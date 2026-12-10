@@ -1,4 +1,5 @@
 ---
+import { pageSchema } from '../data/schema';
 import '../styles/base.css';
 import '../styles/responsive.css';
 import '../styles/generated.css';
@@ -17,6 +18,7 @@ const fullTitle = title ?? pageTitle(page);
 // Open Graph / Twitter share image: real JBG team photo (1500x630).
 const OG_IMAGE = new URL('/uploads/wp/Team-banner50-1-1500x630.jpg', Astro.site);
 const indexable = !noindex && !['booked', 'dispatch', 'dispatchSent', 'thanks'].includes(page);
+const ldJson = indexable ? pageSchema(page, canonical.href) : '';
 // GA4 Measurement ID (JBG Plumbing property 565708776, stream 16401960953).
 // Leave empty to ship no analytics tag.
 const GA_ID = 'G-JT80NKDX4D';
@@ -47,6 +49,7 @@ const GA_HOSTS = ['bcsplumber.com'];
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={OG_IMAGE} />
   </Fragment>}
+  {ldJson && <script type="application/ld+json" set:html={ldJson} />}
   {!noindex && page !== 'booked' && page !== 'dispatch' && page !== 'dispatchSent' && <link rel="canonical" href={canonical} />}
   <link rel="icon" href="/uploads/JBG-logo1.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
