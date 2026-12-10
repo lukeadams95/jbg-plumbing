@@ -119,8 +119,8 @@
 /winter-weather-tips /services/leak-detection-pipe-repair/ 301
 /winter-weather-tips-2021/ /services/leak-detection-pipe-repair/ 301
 /winter-weather-tips-2021 /services/leak-detection-pipe-repair/ 301
-/plumber-college-station/ /locations/ 301
-/plumber-college-station /locations/ 301
+/plumber-college-station/ /locations/plumber-college-station-tx/ 301
+/plumber-college-station /locations/plumber-college-station-tx/ 301
 /service-plans/ /services/ 301
 /service-plans /services/ 301
 /plumbing-tips/ /blog/ 301
@@ -147,6 +147,8 @@
 # Exact rules above always win; these only catch leftover paths in old folders.
 /commercial-plumber-services/* /services/ 301
 /latest-from-jbg/* / 301
+/locations/texas/college-station/ /locations/plumber-college-station-tx/ 301
+/locations/texas/college-station /locations/plumber-college-station-tx/ 301
 /locations/texas/* /locations/ 301
 /locations/louisiana/* /locations/ 301
 /residential/* /services/ 301
