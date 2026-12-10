@@ -35,41 +35,65 @@ if (bookCard) {
 // inline in the hero, and append gclid / utm_* / keyword from the page URL.
 const HCP_BOOK = 'https://book.housecallpro.com/book/JBG-Plumbing/4e36de049beb46bc86918c304ca376cb';
 const HCP_ORIGIN = 'https://book.housecallpro.com';
-const hcpFrame = document.getElementById('hcp-booking') as HTMLIFrameElement | null;
-if (hcpFrame) {
-  const trackingParams = () => {
-    const next = new URLSearchParams();
-    next.set('v2', 'true');
-    try {
-      new URLSearchParams(location.search).forEach((val, key) => {
-        const k = key.toLowerCase();
-        if (k === 'gclid' || k === 'keyword' || k.startsWith('utm_')) next.set(key, val);
-      });
-    } catch {
-      // ignore malformed query strings
-    }
-    return next;
-  };
-  const params = trackingParams();
-  hcpFrame.src = `${HCP_BOOK}?${params.toString()}`;
-  const openHcp = () => {
-    const win = hcpFrame.contentWindow;
-    if (!win) return;
-    const obj: Record<string, string> = {};
-    params.forEach((val, key) => { if (key !== 'v2') obj[key] = val; });
-    if (Object.keys(obj).length) win.postMessage({ type: 'hcp:open', params: obj }, '*');
-    else win.postMessage('hcp:open', '*');
-  };
-  hcpFrame.addEventListener('load', openHcp);
-  addEventListener('message', (e: MessageEvent) => {
-    if (e.origin !== HCP_ORIGIN) return;
-    if (e.data === 'hcp:iframe-loaded' || e.data === 'hcp:close') openHcp();
-    if (e.data && typeof e.data === 'object' && e.data.type === 'hcp:redirect' && typeof e.data.url === 'string') {
-      // A booking finished in the iframe: HCP sends this once, right before the confirmation redirect.
-      const url = e.data.url;
-      trackHcpBookingComplete(() => { location.href = url; });
-    }
+let hcpFrame = document.getElementById('hcp-booking') as HTMLIFrameElement | null;
+const hcpPlaceholder = document.getElementById('hcp-placeholder') as HTMLButtonElement | null;
+const hcpParams = () => {
+  const next = new URLSearchParams();
+  next.set('v2', 'true');
+  try {
+    new URLSearchParams(location.search).forEach((val, key) => {
+      const k = key.toLowerCase();
+      if (k === 'gclid' || k === 'keyword' || k.startsWith('utm_')) next.set(key, val);
+    });
+  } catch {
+    // ignore malformed query strings
+  }
+  return next;
+};
+const hcpTracking = hcpParams();
+const openHcp = () => {
+  const win = hcpFrame?.contentWindow;
+  if (!win) return;
+  const obj: Record<string, string> = {};
+  hcpTracking.forEach((val, key) => { if (key !== 'v2') obj[key] = val; });
+  if (Object.keys(obj).length) win.postMessage({ type: 'hcp:open', params: obj }, '*');
+  else win.postMessage('hcp:open', '*');
+};
+const startHcp = (frame: HTMLIFrameElement) => {
+  frame.src = HCP_BOOK + '?' + hcpTracking.toString();
+  frame.addEventListener('load', openHcp);
+};
+// Always registered (also before the homepage placeholder is tapped), so the W2 booking_complete signal is unchanged.
+addEventListener('message', (e: MessageEvent) => {
+  if (e.origin !== HCP_ORIGIN) return;
+  if (e.data === 'hcp:iframe-loaded' || e.data === 'hcp:close') openHcp();
+  if (e.data && typeof e.data === 'object' && e.data.type === 'hcp:redirect' && typeof e.data.url === 'string') {
+    // A booking finished in the iframe: HCP sends this once, right before the confirmation redirect.
+    const url = e.data.url;
+    trackHcpBookingComplete(() => { location.href = url; });
+  }
+});
+if (hcpFrame) startHcp(hcpFrame);
+
+// Homepage (W8): the booking iframe is created from a <template> only when the visitor taps the placeholder,
+// activates it with the keyboard (a real <button>: Enter/Space), or jumps to #book (mobile "Book Online" button).
+const activateHcp = () => {
+  if (hcpFrame || !hcpPlaceholder) return;
+  const tpl = document.getElementById('hcp-booking-template') as HTMLTemplateElement | null;
+  const node = tpl?.content.querySelector('iframe');
+  if (!node) return;
+  const frame = node.cloneNode(true) as HTMLIFrameElement;
+  hcpPlaceholder.replaceWith(frame);
+  hcpFrame = frame;
+  startHcp(frame);
+};
+if (hcpPlaceholder) {
+  hcpPlaceholder.addEventListener('click', activateHcp);
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element | null)?.closest?.('a[href="#book"]')) activateHcp();
   });
+  addEventListener('hashchange', () => { if (location.hash === '#book') activateHcp(); });
+  if (location.hash === '#book') activateHcp();
 }
 
 // --- Lead tracking (GA4) ----------------------------------------------------
