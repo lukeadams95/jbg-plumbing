@@ -3,7 +3,7 @@ import { PAGE_PATH, type PageKey } from '../data/vals';
 import { publishedPosts } from '../data/blog';
 
 // Every real page except the noindex thank-you pages.
-const EXCLUDE: PageKey[] = ['thanks', 'booked', 'dispatch']; // /booking-confirmed/, /thank-you/ and /dispatch/ are noindex (dispatch is unlisted)
+const EXCLUDE: PageKey[] = ['thanks', 'booked', 'dispatch', 'dispatchSent']; // /booking-confirmed/, /thank-you/ and /dispatch/ are noindex (dispatch is unlisted)
 
 export const GET: APIRoute = ({ site }) => {
   const urls = (Object.entries(PAGE_PATH) as [PageKey, string][])

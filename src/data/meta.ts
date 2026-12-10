@@ -27,6 +27,7 @@ export const TITLES: Record<PageKey, string> = {
   booked: 'Booking Confirmed',
   blog: 'Plumbing Tips & News',
   dispatch: 'Request Emergency Dispatch',
+  dispatchSent: 'Request Received',
   plumberBryan: 'Plumber in Bryan, TX | 24/7 Emergency Plumbing | JBG Plumbing',
 };
 

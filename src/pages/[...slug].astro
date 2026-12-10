@@ -5,10 +5,11 @@ import { PAGE_COMPONENTS as GENERATED } from '../components/generated/pages/inde
 import BookingConfirmed from '../components/pages/BookingConfirmed.astro';
 import Blog from '../components/pages/Blog.astro';
 import Dispatch from '../components/pages/Dispatch.astro';
+import DispatchSent from '../components/pages/DispatchSent.astro';
 import PlumberBryan from '../components/pages/PlumberBryan.astro';
 import { DESCRIPTIONS } from '../data/meta';
 
-const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch, plumberBryan: PlumberBryan };
+const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch, dispatchSent: DispatchSent, plumberBryan: PlumberBryan };
 
 export function getStaticPaths() {
   return (Object.entries(PAGE_PATH) as [PageKey, string][]).map(([page, path]) => ({
