@@ -157,6 +157,27 @@ function textNode(t, scope, parentExtra) {
   return out + escText(t.slice(last));
 }
 
+// Google website-call swap: Google's call-tracking script only rewrites the tel: href of a link whose
+// text contains the phone number. A tel: link that shows no number (icon-only button, "24/7 EMERGENCY"
+// pill) gets a visually hidden <span class="jbg-wcc-sr">(979) 777-4420</span> (sr-only clip in
+// src/styles/base.css) so its href is swapped too. tools/check-tel-swap.mjs fails the build if any
+// built tel: link lacks such a text node.
+const WCC_NUMBER = '(979) 777-4420';
+const WCC_SPAN = '<span class="jbg-wcc-sr">' + WCC_NUMBER + '</span>';
+const digitsOf = (s) => s.replace(/\D/g, '');
+function domText(node) {
+  if (node.type === 'text') return node.data;
+  if (node.type !== 'tag' || node.name === 'script' || node.name === 'style') return '';
+  return (node.children || []).map(domText).join('');
+}
+function telSwapSpan(node) {
+  const href = node.attribs && node.attribs.href;
+  if (node.name !== 'a' || !href || !/^tel:/i.test(href)) return '';
+  const want = digitsOf(href).replace(/^1(?=\d{10}$)/, '');
+  const have = digitsOf(domText(node));
+  return want && have.includes(want) ? '' : WCC_SPAN;
+}
+
 const elems = (node) => (node.children || []).filter((c) => c.type === 'tag');
 
 function children(node, scope, parentExtra) {
@@ -199,7 +220,7 @@ function render(node, scope, parentExtra, extra = {}) {
   const inner = children(node, scope, own); // may add data-full etc. to own
   const a = attrs(node, scope, own);
   if (VOID.has(name)) return `<${name}${a} />`;
-  return `<${name}${a}>${inner}</${name}>`;
+  return `<${name}${a}>${inner}${telSwapSpan(node)}</${name}>`;
 }
 
 // ---------------------------------------------------------------------------
