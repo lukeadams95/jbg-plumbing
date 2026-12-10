@@ -34,7 +34,7 @@ export const BUSINESS = {
     { '@type': 'AdministrativeArea', name: 'Robertson County, TX' },
     { '@type': 'AdministrativeArea', name: 'Grimes County, TX' },
   ],
-  sameAs: ['https://www.facebook.com/JBGPlumbingServices'],
+  sameAs: ['https://www.facebook.com/JBGPlumbingServices', 'https://www.google.com/maps?cid=14838878191929429427'],
 };
 
 /** Service name per service page; drives the per-page Service node. */
