@@ -1,4 +1,5 @@
 import { backupLead } from './leadBackup';
+import { adsLeadConversion } from './track';
 // Form submission: every form posts multipart/form-data to the Cloudflare
 // Pages Function at /api/submit (functions/api/submit.js), which emails the
 // lead through Resend. PUBLIC_FORM_ENDPOINT can override the endpoint.
@@ -33,4 +34,5 @@ export async function submitForm(kind: string, data: FormData): Promise<void> {
   if (typeof gtag === 'function') {
     gtag('event', 'generate_lead', { method: 'contact_form', form_id: kind, page_path: location.pathname, transport_type: 'beacon' });
   }
+  adsLeadConversion();
 }
