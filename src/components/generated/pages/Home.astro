@@ -8,7 +8,7 @@ const { page } = Astro.props;
 const V = vals(page);
 ---
 <section style="position:relative;overflow:hidden;min-height:calc(100vh - 116px);display:flex;align-items:center;background:#716558;color:#fff">
-  <div style="position:absolute;inset:-20px;background:url('/uploads/jbg-van-trailer.webp') center/cover no-repeat;filter:blur(7px)"></div>
+  <div style="position:absolute;inset:-20px;background:url('/uploads/opt/hero-van-1200.webp') center/cover no-repeat;filter:blur(7px)"></div>
   <div style="position:absolute;inset:0;background:rgba(113,101,88,.8)"></div>
   <div style="position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 620px));width:1px;background:rgba(255,255,255,.25)"></div>
   <div style="position:absolute;top:0;bottom:0;right:max(20px,calc(50% - 620px));width:1px;background:rgba(255,255,255,.25)"></div>
@@ -52,7 +52,7 @@ const V = vals(page);
     <div style="position:relative;margin:0 0 0 clamp(0px,2vw,24px)">
       <div style="position:absolute;left:-24px;top:-24px;right:24px;bottom:24px;border:2px solid #E6E0DA"></div>
       <div style="position:absolute;left:0;top:0;right:0;bottom:0;background:#F4F1EE;box-shadow:0 14px 36px rgba(43,38,34,.12)"></div>
-      <img src="/uploads/jbg-team-photo.webp" alt="The JBG Plumbing team" style="position:relative;display:block;width:100%;padding:clamp(16px,3vw,36px);box-sizing:border-box" />
+      <img src="/uploads/jbg-team-photo.webp" alt="The JBG Plumbing team" loading="lazy" decoding="async" style="position:relative;display:block;width:100%;padding:clamp(16px,3vw,36px);box-sizing:border-box" />
     </div>
     <div>
       <div style="display:inline-flex;align-items:stretch;background:#F4F1EE;color:#2B2622;font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:clamp(14px,1.5vw,18px);box-shadow:0 2px 10px rgba(43,38,34,.14);margin-bottom:16px"><span style="background:#BD1E2D;width:22px;clip-path:polygon(0 0,100% 0,45% 100%,0 100%)"></span><span style="padding:9px 18px 9px 10px">About JBG</span></div><h2 style="margin:0 0 20px;font-size:clamp(32px,4.2vw,56px);line-height:1.08;font-weight:800;color:#2B2622">Looking for a Commercial or Residential Plumber in Texas?</h2>
@@ -73,7 +73,7 @@ const V = vals(page);
     <div style="display:grid;grid-template-columns:var(--svcCols);gap:var(--svcGap)">
       {V.services.map((s) => (<Fragment>
         <a href={s.href} style="display:flex;flex-direction:column;color:#2B2622;min-width:0" data-item="services">
-          <div style="height:var(--svcImgH);border-radius:12px 12px 0 0;overflow:hidden;background:#E6E0DA;display:flex;align-items:center;justify-content:center">{s.hasImg && (<Fragment><img src={s.img} alt={s.label} style="width:100%;height:100%;object-fit:cover;display:block" /></Fragment>)}{s.noImg && (<Fragment><span style="opacity:.45;padding-bottom:30px"><Fragment set:html={s.iconBig} /></span></Fragment>)}</div>
+          <div style="height:var(--svcImgH);border-radius:12px 12px 0 0;overflow:hidden;background:#E6E0DA;display:flex;align-items:center;justify-content:center">{s.hasImg && (<Fragment><img src={s.img} alt={s.label} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" /></Fragment>)}{s.noImg && (<Fragment><span style="opacity:.45;padding-bottom:30px"><Fragment set:html={s.iconBig} /></span></Fragment>)}</div>
           <div class="h13" style="position:relative;flex:1;margin:var(--svcPull);background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(43,38,34,.14);padding:var(--svcPad);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--svcInner)">
             <span style="position:absolute;top:var(--svcIconTop);left:50%;margin-left:var(--svcIconTop);width:var(--svcIconBox);height:var(--svcIconBox);border-radius:8px;background:#716558;display:flex;align-items:center;justify-content:center"><Fragment set:html={s.iconW} /></span>
             <span style="font-weight:800;font-size:var(--svcName);line-height:1.25;flex:1;display:flex;align-items:center">{s.label}</span>
@@ -93,7 +93,7 @@ const V = vals(page);
       <p style="margin:0;font-size:19px;line-height:1.7">Because we would choose JBG. After all, JBG is just like you. We own properties that require plumbing attention. We know what it's like to trust "professionals." We recognize when a job is done right the first time. We appreciate businesses that stand behind their work, communicate effectively, and prioritize customer service — you do too.</p>
       <p style="margin:0;font-size:19px;line-height:1.7">We want to be the kind of company we would want to hire. We've built a strong reputation throughout Texas and every job reinforces that reputation. We look people in the eye and deliver a great service at a competitive price. If we do that every single day, people will continue to notice. When capable professionals treat customers well, people trust them. That's why folks continue to choose us for their plumbing. JBG is building a Texas tradition one repair, one install, one customer at a time!</p>
     </div>
-    <div style="margin-top:clamp(40px,5vw,72px);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(43,38,34,.16);border-bottom:6px solid #716558;background:#F4F1EE"><img src="/uploads/Team-banner50-1%20(1).webp" alt="JBG Commercial Plumbing team" style="display:block;width:100%;height:auto" /></div>
+    <div style="margin-top:clamp(40px,5vw,72px);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(43,38,34,.16);border-bottom:6px solid #716558;background:#F4F1EE"><img src="/uploads/Team-banner50-1%20(1).webp" alt="JBG Commercial Plumbing team" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" /></div>
   </div>
 </section>
 

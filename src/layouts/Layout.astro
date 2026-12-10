@@ -18,6 +18,8 @@ const fullTitle = title ?? pageTitle(page);
 // Open Graph / Twitter share image: real JBG team photo (1500x630).
 const OG_IMAGE = new URL('/uploads/wp/Team-banner50-1-1500x630.jpg', Astro.site);
 const indexable = !noindex && !['booked', 'dispatch', 'dispatchSent', 'thanks'].includes(page);
+const HERO_BG: Partial<Record<PageKey, string>> = { home: '/uploads/opt/hero-van-1200.webp', services: '/uploads/opt/hero-team-1200.webp', sewer: '/uploads/opt/hero-team-1200.webp', reviews: '/uploads/opt/hero-team-1200.webp', pressure: '/uploads/opt/hero-team-1200.webp', sump: '/uploads/opt/hero-team-1200.webp' };
+const heroBg = HERO_BG[page];
 const ldJson = indexable ? pageSchema(page, canonical.href) : '';
 // GA4 Measurement ID (JBG Plumbing property 565708776, stream 16401960953).
 // Leave empty to ship no analytics tag.
@@ -31,6 +33,7 @@ const GA_HOSTS = ['bcsplumber.com'];
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {heroBg && <link rel="preload" as="image" href={heroBg} fetchpriority="high" />}
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
   {indexable && <Fragment>

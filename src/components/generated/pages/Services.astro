@@ -8,7 +8,7 @@ const { page } = Astro.props;
 const V = vals(page);
 ---
 <section data-screen-label="Services Hero" style="position:relative;overflow:hidden;min-height:380px;display:flex;align-items:center;background:#716558;color:#fff;padding:40px 20px">
-  <div style="position:absolute;inset:-20px;background:url('/uploads/wp/Team-banner50-1-1500x630.jpg') center/cover no-repeat;filter:blur(7px)"></div>
+  <div style="position:absolute;inset:-20px;background:url('/uploads/opt/hero-team-1200.webp') center/cover no-repeat;filter:blur(7px)"></div>
   <div style="position:absolute;inset:0;background:rgba(113,101,88,.8)"></div>
   <div style="position:relative;width:100%;max-width:1240px;margin:0 auto">
     <h1 style="margin:0;font-size:clamp(40px,6.4vw,88px);line-height:1.02;font-weight:900;color:#fff">Plumbing Services in Bryan / College Station</h1>
@@ -51,7 +51,7 @@ const V = vals(page);
     <div style="display:grid;grid-template-columns:var(--svcCols);gap:var(--svcGap)">
       {V.alsoCards.map((s) => (<Fragment>
         <a href={s.href} style="display:flex;flex-direction:column;color:#2B2622;min-width:0" data-item="alsoCards">
-          <div style="height:var(--svcImgH);border-radius:12px 12px 0 0;overflow:hidden;background:#E6E0DA;display:flex;align-items:center;justify-content:center">{s.hasImg && (<Fragment><img src={s.img} alt={s.label} style="width:100%;height:100%;object-fit:cover;display:block" /></Fragment>)}{s.noImg && (<Fragment><span style="opacity:.45;padding-bottom:30px"><Fragment set:html={s.iconBig} /></span></Fragment>)}</div>
+          <div style="height:var(--svcImgH);border-radius:12px 12px 0 0;overflow:hidden;background:#E6E0DA;display:flex;align-items:center;justify-content:center">{s.hasImg && (<Fragment><img src={s.img} alt={s.label} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" /></Fragment>)}{s.noImg && (<Fragment><span style="opacity:.45;padding-bottom:30px"><Fragment set:html={s.iconBig} /></span></Fragment>)}</div>
           <div class="h13" style="position:relative;flex:1;margin:var(--svcPull);background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(43,38,34,.14);padding:var(--svcPad);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--svcInner)">
             <span style="position:absolute;top:var(--svcIconTop);left:50%;margin-left:var(--svcIconTop);width:var(--svcIconBox);height:var(--svcIconBox);border-radius:8px;background:#716558;display:flex;align-items:center;justify-content:center"><Fragment set:html={s.iconW} /></span>
             <span style="font-weight:800;font-size:var(--svcName);line-height:1.25;flex:1;display:flex;align-items:center">{s.label}</span>
