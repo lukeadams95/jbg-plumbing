@@ -13,6 +13,10 @@ import { AW_ID, CALL_LABEL, LEAD_LABEL, CALL_NUMBER, ADS_FALLBACK_MS } from '../
 interface Props { page: PageKey; title?: string; description?: string; noindex?: boolean }
 const { page, title, description, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title ?? pageTitle(page);
+// Open Graph / Twitter share image: real JBG team photo (1500x630).
+const OG_IMAGE = new URL('/uploads/wp/Team-banner50-1-1500x630.jpg', Astro.site);
+const indexable = !noindex && !['booked', 'dispatch', 'dispatchSent', 'thanks'].includes(page);
 // GA4 Measurement ID (JBG Plumbing property 565708776, stream 16401960953).
 // Leave empty to ship no analytics tag.
 const GA_ID = 'G-JT80NKDX4D';
@@ -25,8 +29,24 @@ const GA_HOSTS = ['bcsplumber.com'];
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title ?? pageTitle(page)}</title>
+  <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
+  {indexable && <Fragment>
+    <meta property="og:type" content={page === 'blog' && title ? 'article' : 'website'} />
+    <meta property="og:site_name" content="JBG Plumbing" />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:width" content="1500" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The JBG Plumbing team" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={OG_IMAGE} />
+  </Fragment>}
   {!noindex && page !== 'booked' && page !== 'dispatch' && page !== 'dispatchSent' && <link rel="canonical" href={canonical} />}
   <link rel="icon" href="/uploads/JBG-logo1.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
