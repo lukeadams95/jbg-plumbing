@@ -5,8 +5,10 @@ import { PAGE_COMPONENTS as GENERATED } from '../components/generated/pages/inde
 import BookingConfirmed from '../components/pages/BookingConfirmed.astro';
 import Blog from '../components/pages/Blog.astro';
 import Dispatch from '../components/pages/Dispatch.astro';
+import PlumberBryan from '../components/pages/PlumberBryan.astro';
+import { DESCRIPTIONS } from '../data/meta';
 
-const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch };
+const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch, plumberBryan: PlumberBryan };
 
 export function getStaticPaths() {
   return (Object.entries(PAGE_PATH) as [PageKey, string][]).map(([page, path]) => ({
@@ -18,6 +20,6 @@ export function getStaticPaths() {
 const { page } = Astro.props as { page: PageKey };
 const Page = PAGE_COMPONENTS[page];
 ---
-<Layout page={page}>
+<Layout page={page} description={DESCRIPTIONS[page]}>
   <Page page={page} />
 </Layout>
