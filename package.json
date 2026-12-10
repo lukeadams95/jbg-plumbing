@@ -6,7 +6,7 @@
   "scripts": {
     "convert": "node tools/convert.mjs",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node tools/check-tel-swap.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
