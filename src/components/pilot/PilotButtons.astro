@@ -1,0 +1,10 @@
+---
+// Call (swap-compatible tel: link with visible number text), Book Online (opens the on-page HCP booking via #book) and quote form jump.
+interface Props { quote?: boolean }
+const { quote = false } = Astro.props;
+---
+<div class="pl-btns">
+  <a class="h5 pl-btn pl-btn-call" href="tel:9797774420">Call (979) 777-4420</a>
+  <a class="h10 pl-btn pl-btn-book" href="#book">Book Online</a>
+  {quote && <a class="h10 pl-btn pl-btn-quote" href="#quote">Get a Quote</a>}
+</div>

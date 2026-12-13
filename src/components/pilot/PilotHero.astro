@@ -1,0 +1,112 @@
+---
+import { PILOT, type PilotKey } from '../../data/pilot';
+import PilotButtons from './PilotButtons.astro';
+interface Props { page: PilotKey; h1: string; sub: string; label: string }
+const { page, h1, sub, label } = Astro.props;
+const P = PILOT[page];
+const H = P.hero;
+---
+<section class="pl-hero" data-screen-label={label}>
+  <img class="pl-hero-img" src={H.img640} srcset={H.img640 + ' 640w, ' + H.imgLarge + ' ' + H.largeW + 'w'} sizes="100vw" width={H.w} height={H.h} alt={H.alt} fetchpriority="high" decoding="async" />
+  <div class="pl-hero-shade"></div>
+  <div class="pl-hero-in">
+    <div class="pl-hero-copy">
+      <span class="pl-pill">24/7 emergency service</span>
+      <h1 class="pl-h1">{h1}</h1>
+      <div class="pl-bar"></div>
+      <p class="pl-sub">{sub}</p>
+      <p class="pl-lead">{H.lead}</p>
+      <ul class="pl-points">{H.points.map((p) => <li>{p}</li>)}</ul>
+      <PilotButtons />
+    </div>
+    <div class="pl-form-card" id="quote">
+      <div data-state="sent" hidden>
+        <div style="text-align:center;padding:28px 0">
+          <div style="width:60px;height:60px;border-radius:50%;background:#716558;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">✓</div>
+          <h2 style="margin:0 0 8px;font-size:26px;font-weight:800;color:#2B2622">Thank you!</h2>
+          <p style="margin:0">We received your request and will be in touch shortly. Need help right now? Call <a class="h5" href="tel:9797774420" style="color:#BD1E2D;font-weight:800;white-space:nowrap">(979) 777-4420</a>.</p>
+        </div>
+      </div>
+      <div data-state="form">
+        <h2 class="pl-form-title">{P.formTitle}</h2>
+        <p class="pl-form-note">We reply fast during business hours. For emergencies, call us 24/7.</p>
+        <form data-form="cta" class="pl-form">
+          <label>Name<input required="" name="name" type="text" autocomplete="name" /></label>
+          <label>Phone<input required="" name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="pl-full">Email<input required="" name="email" type="email" autocomplete="email" /></label>
+          <label class="pl-full">What do you need help with?<textarea name="details" rows="2"></textarea></label>
+          <button class="h7 pl-full" type="submit">→ Send Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pl-trust" aria-label="Why JBG Plumbing">
+  <div class="pl-trust-in">
+    <a class="h11" href="https://www.google.com/maps?cid=14838878191929429427" target="_blank" rel="noopener" aria-label="Rated 4.7 out of 5 from 558 Google reviews"><span class="pl-stars" aria-hidden="true">★★★★★</span> 4.7 from 558 Google reviews</a>
+    <span>Family-owned · 35 years</span>
+    <span>Licensed TXRMPL-39725 · LaMP-11151</span>
+    <span>Open 24/7, 365 days</span>
+  </div>
+</section>
+<style is:global>
+  .pl-hero{position:relative;overflow:hidden;background:#2B2622;color:#fff;padding:22px 16px 28px}
+  .pl-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .pl-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,38,34,.86) 0%,rgba(43,38,34,.62) 55%,rgba(43,38,34,.3) 100%)}
+  .pl-hero-in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+  @media (min-width:960px){.pl-hero{padding:56px 20px}.pl-h1{font-size:clamp(40px,4.6vw,64px)}.pl-hero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px}}
+  .pl-pill{display:inline-block;background:#BD1E2D;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .pl-h1{margin:14px 0 0;font-size:clamp(34px,5.2vw,64px);line-height:1.04;font-weight:900;color:#fff}
+  .pl-bar{width:60px;height:4px;background:#BD1E2D;margin-top:16px}
+  .pl-sub{margin:14px 0 0;font-size:clamp(16px,1.6vw,19px);font-weight:700;color:#fff}
+  .pl-lead{margin:10px 0 0;max-width:640px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:rgba(255,255,255,.92)}
+  .pl-points{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:16px;font-weight:700}
+  .pl-points li{position:relative;padding-left:26px}
+  .pl-points li::before{content:'';position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
+  .pl-form-card{background:#fff;color:#3A3530;border-radius:6px;border-top:6px solid #BD1E2D;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:clamp(18px,2.4vw,26px);scroll-margin-top:110px}
+  .pl-form-title{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:800;color:#2B2622;line-height:1.1}
+  .pl-form-note{margin:6px 0 12px;font-size:14.5px;line-height:1.45;color:#5C544C}
+  .pl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pl-form label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px;color:#2B2622;text-align:left}
+  .pl-form .pl-full{grid-column:1/-1}
+  .pl-form input,.pl-form textarea{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #C9BFB5;border-radius:4px;font:inherit;font-size:16px;color:#3A3530;background:#fff}
+  .pl-form textarea{resize:vertical}
+  .pl-form button{background:#BD1E2D;color:#fff;border:none;border-radius:4px;padding:14px;font:inherit;font-weight:800;font-size:16px;text-transform:uppercase;cursor:pointer}
+  @media (max-width:420px){.pl-form{grid-template-columns:minmax(0,1fr)}}
+  .pl-trust{background:#716558;color:#fff;padding:14px 20px}
+  .pl-trust-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-weight:800;font-size:15px}
+  .pl-trust a{color:#fff}
+  .pl-stars{color:#FABB05;letter-spacing:1px}
+  .pl-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:640px}
+  .pl-btn{flex:1 1 180px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:15px 20px;border-radius:4px;font-weight:800;font-size:17px;box-sizing:border-box}
+  .pl-btn-call{background:#BD1E2D;color:#fff;border:2px solid #BD1E2D}
+  .pl-btn-book{background:#fff;color:#2B2622;border:2px solid #fff}
+  .pl-btn-quote{background:transparent;color:#fff;border:2px solid #fff}
+  .pl-light .pl-btn-book{border-color:#716558}
+  .pl-light .pl-btn-quote{color:#716558;border-color:#716558}
+  .pl-sec{padding:clamp(44px,6vw,80px) 20px}
+  .pl-sec-in{max-width:1240px;margin:0 auto}
+  .pl-h2{margin:0 auto 12px;max-width:1000px;text-align:center;font-size:clamp(28px,3.6vw,44px);line-height:1.12;font-weight:800;color:#2B2622}
+  .pl-bar-c{width:60px;height:4px;background:#BD1E2D;margin:0 auto 28px}
+  .pl-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+  .pl-card{background:#fff;border-radius:6px;border-top:4px solid #BD1E2D;box-shadow:0 8px 24px rgba(43,38,34,.12);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
+  .pl-num{width:44px;height:44px;border-radius:50%;background:#716558;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .pl-card h3{margin:0;font-weight:900;font-size:20px;line-height:1.25;color:#2B2622}
+  .pl-card p{margin:0;font-size:17px;line-height:1.65;color:#3A3530}
+  .pl-cta{background:#2B2622;color:#fff;padding:clamp(36px,5vw,56px) 20px}
+  .pl-cta-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+  .pl-cta h2{margin:0;font-size:clamp(24px,3vw,36px);line-height:1.15;font-weight:900;color:#fff}
+  .pl-cta p{margin:8px 0 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.88);max-width:560px}
+  .pl-cta .pl-btns{margin-top:0;flex:1 1 460px}
+  .pl-faq{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .pl-faq details{background:#fff;border:1px solid #E6E0DA;border-radius:6px;padding:0 20px}
+  .pl-faq summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;font-size:18px;color:#2B2622;position:relative}
+  .pl-faq summary::-webkit-details-marker{display:none}
+  .pl-faq summary::after{content:'+';position:absolute;right:0;top:14px;font-size:26px;color:#BD1E2D;font-weight:900}
+  .pl-faq details[open] summary::after{content:'−'}
+  .pl-faq p{margin:0 0 18px;font-size:17px;line-height:1.7;color:#3A3530}
+  .pl-review q{quotes:none;font-size:17px;line-height:1.65;color:#3A3530}
+  .pl-review .pl-stars{font-size:20px}
+  .pl-review b{color:#2B2622;font-size:17px}
+  @media (max-width:959px){.pl-hero-shade{background:rgba(43,38,34,.7)}.pl-lead,.pl-points{display:none}.pl-h1{font-size:30px;margin-top:10px}.pl-sub{font-size:15px;margin-top:10px}.pl-bar{margin-top:10px}.pl-btns{margin-top:14px;gap:10px}.pl-btn{padding:12px 10px;font-size:15.5px;flex-basis:140px;white-space:nowrap}.pl-hero-in{gap:18px}}
+</style>

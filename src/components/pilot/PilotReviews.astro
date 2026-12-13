@@ -1,0 +1,13 @@
+---
+import { PILOT, pilotReviews, type PilotKey } from '../../data/pilot';
+interface Props { page: PilotKey }
+const { page } = Astro.props;
+const reviews = pilotReviews(page);
+---
+<section class="pl-sec" style="background:#fff"><div class="pl-sec-in">
+  <h2 class="pl-h2">{PILOT[page].reviewsTitle}</h2><div class="pl-bar-c"></div>
+  <div class="pl-grid3">
+    {reviews.map((r) => <figure class="pl-card pl-review" style="margin:0"><span class="pl-stars" aria-hidden="true">★★★★★</span><blockquote style="margin:0"><q>{r.text}</q></blockquote><figcaption><b>{r.name}</b><br /><span style="font-size:14px;color:#5C544C">Google review</span></figcaption></figure>)}
+  </div>
+  <p style="margin:26px 0 0;text-align:center;font-size:17px"><a href="/reviews/" style="color:#BD1E2D;font-weight:800">Read more JBG Plumbing reviews</a></p>
+</div></section>

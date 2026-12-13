@@ -1,0 +1,11 @@
+---
+import { PILOT, type PilotKey } from '../../data/pilot';
+interface Props { page: PilotKey }
+const P = PILOT[Astro.props.page];
+---
+<section class="pl-sec" style="background:#F4F1EE"><div class="pl-sec-in">
+  <h2 class="pl-h2">{P.stepsTitle}</h2><div class="pl-bar-c"></div>
+  <ol class="pl-grid3" style="list-style:none;margin:0;padding:0">
+    {P.steps.map((s, i) => <li class="pl-card"><span class="pl-num" aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+  </ol>
+</div></section>

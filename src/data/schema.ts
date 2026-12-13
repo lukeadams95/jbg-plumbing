@@ -1,5 +1,6 @@
 // Sitewide structured data (audit W5). Real business facts only: NAP matches footer, /contact-us/ and llms.txt.
 import type { PageKey } from './vals';
+import { isPilot, pilotFaqSchema } from './pilot';
 
 const SITE = 'https://bcsplumber.com/';
 export const BUSINESS_ID = SITE + '#business';
@@ -65,5 +66,6 @@ export function pageSchema(page: PageKey, url: string): string {
       areaServed: BUSINESS.areaServed,
     });
   }
+  if (isPilot(page)) graph.push(pilotFaqSchema(page, url));
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
