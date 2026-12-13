@@ -36,7 +36,7 @@ const GA_HOSTS = ['bcsplumber.com'];
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {heroBg && <link rel="preload" as="image" href={heroBg} fetchpriority="high" />}
-  {pilotHero && <link rel="preload" as="image" href={pilotHero.img640} imagesrcset={pilotHero.img640 + ' 640w, ' + pilotHero.imgLarge + ' ' + pilotHero.largeW + 'w'} imagesizes="100vw" fetchpriority="high" />}
+  {pilotHero && <link rel="preload" as="image" href={pilotHero.img640} imagesrcset={pilotHero.img640 + ' 640w, ' + pilotHero.imgLarge + ' ' + pilotHero.largeW + 'w'} imagesizes="(max-width:959px) 360px, 100vw" fetchpriority="high" />}
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
   {indexable && <Fragment>
