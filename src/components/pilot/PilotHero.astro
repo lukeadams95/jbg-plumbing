@@ -7,7 +7,7 @@ const P = PILOT[page];
 const H = P.hero;
 ---
 <section class="pl-hero" data-screen-label={label}>
-  <img class="pl-hero-img" src={H.img640} srcset={H.img640 + ' 640w, ' + H.imgLarge + ' ' + H.largeW + 'w'} sizes="100vw" width={H.w} height={H.h} alt={H.alt} fetchpriority="high" decoding="async" />
+  <img class="pl-hero-img" src={H.img640} srcset={H.img640 + ' 640w, ' + H.imgLarge + ' ' + H.largeW + 'w'} sizes="(max-width:959px) 360px, 100vw" width={H.w} height={H.h} alt={H.alt} fetchpriority="high" decoding="async" />
   <div class="pl-hero-shade"></div>
   <div class="pl-hero-in">
     <div class="pl-hero-copy">
