@@ -1,0 +1,13 @@
+---
+import { PILOT, type PilotKey } from '../../data/pilot';
+import PilotButtons from './PilotButtons.astro';
+interface Props { page: PilotKey; n: 0 | 1 | 2 }
+const { page, n } = Astro.props;
+const c = PILOT[page].ctas[n];
+---
+<section class="pl-cta" data-screen-label={'Pilot CTA ' + (n + 1)}>
+  <div class="pl-cta-in">
+    <div><h2>{c.title}</h2><p>{c.text}</p></div>
+    <PilotButtons quote />
+  </div>
+</section>

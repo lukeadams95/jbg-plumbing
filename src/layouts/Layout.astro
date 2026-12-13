@@ -9,6 +9,7 @@ import Footer from '../components/generated/Footer.astro';
 import MobileCallBar from '../components/generated/MobileCallBar.astro';
 import { NO_CTA, type PageKey } from '../data/vals';
 import { pageTitle } from '../data/meta';
+import { PILOT, isPilot } from '../data/pilot';
 import { AW_ID, CALL_LABEL, LEAD_LABEL, CALL_NUMBER, ADS_FALLBACK_MS } from '../data/ads';
 
 interface Props { page: PageKey; title?: string; description?: string; noindex?: boolean }
@@ -18,8 +19,9 @@ const fullTitle = title ?? pageTitle(page);
 // Open Graph / Twitter share image: real JBG team photo (1500x630).
 const OG_IMAGE = new URL('/uploads/wp/Team-banner50-1-1500x630.jpg', Astro.site);
 const indexable = !noindex && !['booked', 'dispatch', 'dispatchSent', 'thanks'].includes(page);
-const HERO_BG: Partial<Record<PageKey, string>> = { home: '/uploads/opt/hero-van-1200.webp', services: '/uploads/opt/hero-team-1200.webp', sewer: '/uploads/opt/hero-team-1200.webp', reviews: '/uploads/opt/hero-team-1200.webp', pressure: '/uploads/opt/hero-team-1200.webp', sump: '/uploads/opt/hero-team-1200.webp' };
+const HERO_BG: Partial<Record<PageKey, string>> = { home: '/uploads/opt/hero-van-1200.webp', services: '/uploads/opt/hero-team-1200.webp', reviews: '/uploads/opt/hero-team-1200.webp', pressure: '/uploads/opt/hero-team-1200.webp', sump: '/uploads/opt/hero-team-1200.webp' };
 const heroBg = HERO_BG[page];
+const pilotHero = isPilot(page) ? PILOT[page].hero : null;
 const ldJson = indexable ? pageSchema(page, canonical.href) : '';
 // GA4 Measurement ID (JBG Plumbing property 565708776, stream 16401960953).
 // Leave empty to ship no analytics tag.
@@ -34,6 +36,7 @@ const GA_HOSTS = ['bcsplumber.com'];
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {heroBg && <link rel="preload" as="image" href={heroBg} fetchpriority="high" />}
+  {pilotHero && <link rel="preload" as="image" href={pilotHero.img640} imagesrcset={pilotHero.img640 + ' 640w, ' + pilotHero.imgLarge + ' ' + pilotHero.largeW + 'w'} imagesizes="100vw" fetchpriority="high" />}
   <title>{fullTitle}</title>
   {description && <meta name="description" content={description} />}
   {indexable && <Fragment>
