@@ -25,7 +25,7 @@ type TurnstileApi = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
   reset: (id: string) => void;
 };
-type TsState = { id: string; token: string; failed: boolean; waiters: Array<(ok: boolean) => void> };
+type TsState = { id: string; token: string; failed: boolean; box: HTMLElement | null; waiters: Array<(ok: boolean) => void> };
 const tsStates = new WeakMap<HTMLFormElement, TsState>();
 const tsApi = (): TurnstileApi | undefined => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
 let tsScript: Promise<void> | null = null;
@@ -50,7 +50,7 @@ function settle(st: TsState, ok: boolean) {
 async function ensureTurnstile(form: HTMLFormElement): Promise<TsState> {
   const known = tsStates.get(form);
   if (known) return known;
-  const st: TsState = { id: '', token: '', failed: false, waiters: [] };
+  const st: TsState = { id: '', token: '', failed: false, box: null, waiters: [] };
   tsStates.set(form, st);
   try {
     await loadTurnstile();
@@ -58,6 +58,7 @@ async function ensureTurnstile(form: HTMLFormElement): Promise<TsState> {
     box.setAttribute('data-turnstile', '');
     box.style.cssText = 'grid-column:1/-1;width:100%';
     form.appendChild(box);
+    st.box = box;
     const api = tsApi();
     if (!api) throw new Error('turnstile missing');
     st.id = api.render(box, {
@@ -91,7 +92,9 @@ async function turnstileToken(form: HTMLFormElement): Promise<string> {
     if (st.failed && tsApi() && st.id) { st.failed = false; tsApi()!.reset(st.id); }
     const ok = await new Promise<boolean>((resolve) => {
       const timer = setTimeout(() => resolve(false), TURNSTILE_WAIT_MS);
-      st.waiters.push((v) => { clearTimeout(timer); resolve(v); });
+      // If the check needs a tap, bring the widget into view so the visitor can see it.
+      const nudge = setTimeout(() => { try { st.box?.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch { /* ignore */ } }, 3000);
+      st.waiters.push((v) => { clearTimeout(timer); clearTimeout(nudge); resolve(v); });
       if (st.failed) resolve(false);
     });
     if (!ok || !st.token) throw new Error('turnstile token unavailable');
