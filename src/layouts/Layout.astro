@@ -19,7 +19,7 @@ const fullTitle = title ?? pageTitle(page);
 // Open Graph / Twitter share image: real JBG team photo (1500x630).
 const OG_IMAGE = new URL('/uploads/wp/Team-banner50-1-1500x630.jpg', Astro.site);
 const indexable = !noindex && !['booked', 'dispatch', 'dispatchSent', 'thanks'].includes(page);
-const HERO_BG: Partial<Record<PageKey, string>> = { home: '/uploads/opt/hero-van-1200.webp', services: '/uploads/opt/hero-team-1200.webp', reviews: '/uploads/opt/hero-team-1200.webp', pressure: '/uploads/opt/hero-team-1200.webp', sump: '/uploads/opt/hero-team-1200.webp' };
+const HERO_BG: Partial<Record<PageKey, string>> = { home: '/uploads/opt/hero-van-1200.webp', services: '/uploads/opt/hero-team-1200.webp', reviews: '/uploads/opt/hero-team-1200.webp' };
 const heroBg = HERO_BG[page];
 const pilotHero = isPilot(page) ? PILOT[page].hero : null;
 const ldJson = indexable ? pageSchema(page, canonical.href) : '';
