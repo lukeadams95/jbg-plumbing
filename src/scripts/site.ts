@@ -288,7 +288,7 @@ async function send(form: HTMLFormElement, kind: string) {
   const button = form.querySelector<HTMLButtonElement>('[type="submit"]');
   if (button) button.disabled = true;
   try {
-    await submitForm(kind, data);
+    await submitForm(kind, data, form);
     return true;
   } catch (err) {
     console.error(err);
