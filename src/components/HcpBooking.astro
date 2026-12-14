@@ -5,11 +5,14 @@ interface Props {
   wrapStyle?: string;
   /** Homepage: show a placeholder image of the booking form and load the HCP iframe only on tap / keyboard activation / #book jump (W8). */
   loadOnTap?: boolean;
+  /** Wide card (service pages, max 720px section): use a placeholder captured at the card's real 664px width instead of the narrow homepage captures. */
+  wide?: boolean;
 }
 
 const {
   wrapStyle = 'background:#fff;border-radius:6px;border-top:4px solid #BD1E2D;box-shadow:0 8px 24px rgba(43,38,34,.12);padding:clamp(16px,2.4vw,28px);min-width:0;overflow-x:hidden;box-sizing:border-box;color:#3A3530',
   loadOnTap = false,
+  wide = false,
 } = Astro.props;
 const IFRAME_STYLE = 'width:100%;max-width:100%;height:680px;border:0;display:block;background:#fff;border-radius:4px';
 ---
@@ -27,7 +30,7 @@ const IFRAME_STYLE = 'width:100%;max-width:100%;height:680px;border:0;display:bl
   ></iframe>}
   {loadOnTap && <Fragment>
     <button type="button" id="hcp-placeholder" class="hcp-placeholder" aria-label="Load the online booking form">
-      <picture><source media="(min-width:1280px)" srcset="/uploads/opt/hcp-ph-1366.webp" /><source media="(min-width:940px)" srcset="/uploads/opt/hcp-ph-939.webp" /><source media="(min-width:821px)" srcset="/uploads/opt/hcp-ph-900.webp" /><source media="(min-width:668px)" srcset="/uploads/opt/hcp-ph-768.webp" /><source media="(min-width:480px)" srcset="/uploads/opt/hcp-ph-600.webp" /><img src="/uploads/opt/hcp-ph-390.webp" alt="" width="326" height="680" decoding="async" /></picture>
+      <picture>{wide && <source media="(min-width:760px)" srcset="/uploads/opt/hcp-ph-wide-664.webp" />}<source media="(min-width:1280px)" srcset="/uploads/opt/hcp-ph-1366.webp" /><source media="(min-width:940px)" srcset="/uploads/opt/hcp-ph-939.webp" /><source media="(min-width:821px)" srcset="/uploads/opt/hcp-ph-900.webp" /><source media="(min-width:668px)" srcset="/uploads/opt/hcp-ph-768.webp" /><source media="(min-width:480px)" srcset="/uploads/opt/hcp-ph-600.webp" /><img src="/uploads/opt/hcp-ph-390.webp" alt="" width="326" height="680" decoding="async" /></picture>
     </button>
     <template id="hcp-booking-template"><iframe
       id="hcp-booking"
@@ -51,10 +54,11 @@ const IFRAME_STYLE = 'width:100%;max-width:100%;height:680px;border:0;display:bl
   </p>
 </div>
 {loadOnTap && <style is:global>
-  .hcp-placeholder{display:block;width:100%;height:680px;margin:0;padding:0;border:0;background:#fff;border-radius:4px;overflow:hidden;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .hcp-placeholder{display:block;width:100%;height:680px;margin:0;padding:0;border:0;background:#fafafa;border-radius:4px;overflow:hidden;cursor:pointer;-webkit-appearance:none;appearance:none}
   .hcp-placeholder source{display:none}
   .hcp-placeholder picture,.hcp-placeholder img{display:block;width:100%;height:680px}
-  .hcp-placeholder img{object-fit:fill}
+  /* Never stretch the screenshot: a placeholder captured at one card width was being widened with object-fit:fill on wider cards (service pages), which distorted the logo and text. */
+  .hcp-placeholder img{object-fit:contain;object-position:center top}
   /* Desktop widths: Chrome snaps the cross-origin iframe down to the pixel but rounds the <img> up, so the placeholder painted 1px low. */
   @media (min-width: 940px) { .hcp-placeholder img{position:relative;top:-1px} }
   .hcp-placeholder:focus-visible{outline:3px solid #BD1E2D;outline-offset:2px}
