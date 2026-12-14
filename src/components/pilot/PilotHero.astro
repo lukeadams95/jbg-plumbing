@@ -14,7 +14,7 @@ const H = P.hero;
       <span class="pl-pill">24/7 emergency service</span>
       <h1 class="pl-h1">{h1}</h1>
       <div class="pl-bar"></div>
-      <p class="pl-sub">{sub}</p>
+      {sub && <p class="pl-sub">{sub}</p>}
       <p class="pl-lead">{H.lead}</p>
       <ul class="pl-points">{H.points.map((p) => <li>{p}</li>)}</ul>
       <PilotButtons />
