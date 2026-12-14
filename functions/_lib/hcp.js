@@ -80,7 +80,14 @@ async function findCustomer(env, email, phone) {
   return null;
 }
 
+// Ad click ID and UTM from the landing URL (sent by the page, only when present). Strict charset so nothing odd reaches the note.
+const ATTR_RE = /^[A-Za-z0-9._~+-]{1,200}$/;
+const attrVal = (v) => { const s = clean(v, 200); return ATTR_RE.test(s) ? s : ''; };
+
 function buildNotes(data, kind, formName, isLive) {
+  const gclid = attrVal(data.gclid);
+  const utm = [['source', data.utm_source], ['medium', data.utm_medium], ['campaign', data.utm_campaign]]
+    .map(([k, v]) => [k, attrVal(v)]).filter(([, v]) => v).map(([k, v]) => k + '=' + v).join(', ');
   const lines = [
     (isLive ? '' : '[TEST] ') + 'Website lead (' + formName + ') from bcsplumber.com',
     data.page && 'Page: ' + clean(data.page, 300),
@@ -90,6 +97,8 @@ function buildNotes(data, kind, formName, isLive) {
     (data.street || data.zip) && 'Address: ' + [clean(data.street, 300), clean(data.zip, 20)].filter(Boolean).join(', '),
     data.message && 'Message: ' + clean(data.message),
     data.details && 'Details: ' + clean(data.details),
+    gclid && 'Ad click ID (gclid): ' + gclid,
+    utm && 'UTM: ' + utm,
   ];
   return lines.filter(Boolean).join('\n').slice(0, 5000);
 }
