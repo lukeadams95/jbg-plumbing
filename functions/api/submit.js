@@ -13,7 +13,13 @@
  * Spam: hidden honeypot field (website) plus a minimum fill time; bot hits
  * get a fake {ok:true} and nothing is sent.
  *
- * Env: RESEND_API_KEY (secret). If it is missing or the send fails, this
+ * Bot check: Cloudflare Turnstile (invisible, interaction-only on the page). The
+ * token (cf-turnstile-response) is verified server-side with siteverify before
+ * anything is sent or pushed to Housecall Pro. It fails closed: a missing token,
+ * a missing TURNSTILE_SECRET_KEY, a siteverify error, an unexpected action or
+ * an unexpected hostname all return 403 and nothing is delivered.
+ *
+ * Env: TURNSTILE_SECRET_KEY (secret), RESEND_API_KEY (secret). If RESEND_API_KEY is missing or the send fails, this
  * returns an error so the front end does not show success.
  *
  * Housecall Pro: each real (non-spam) lead is also pushed into HCP as a
@@ -28,6 +34,9 @@ const LIVE_HOSTS = new Set(['bcsplumber.com', 'www.bcsplumber.com']);
 const CLIENT_TO = ['jordan@jbgplumbingtx.com', 'brad@jbgplumbingtx.com', 'dispatch@jbgplumbingtx.com'];
 const INTERNAL_COPY = 'lwa.assistant@mail.grokbot.com';
 const MAIL_FROM = 'JBG Plumbing Website <leads@newleadrelay.com>';
+
+const TURNSTILE_ACTION = 'quote';
+const TURNSTILE_HOSTNAMES = new Set(['bcsplumber.com', 'www.bcsplumber.com', 'jbg-plumbing.pages.dev']);
 
 const FORM_NAMES = { contact: 'Contact form', cta: 'Quick quote form', quote: 'Quote request form' };
 
@@ -62,6 +71,32 @@ function json(status, body) {
 
 function escapeHtml(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Server-side Turnstile check. Returns true only for a valid token for this action and one of our hostnames.
+async function turnstileOk(request, env, token) {
+  if (!env.TURNSTILE_SECRET_KEY) return false;
+  if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return false;
+  try {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
+    const ip = request.headers.get('CF-Connecting-IP');
+    if (ip) body.set('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) return false;
+    const result = await r.json();
+    if (!result.success) {
+      console.warn('Turnstile rejected', (result['error-codes'] || []).join(','));
+      return false;
+    }
+    return result.action === TURNSTILE_ACTION && TURNSTILE_HOSTNAMES.has(result.hostname);
+  } catch {
+    return false;
+  }
 }
 
 function sameOrigin(request) {
@@ -128,6 +163,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (trimField(data[HONEYPOT]) || !started || Date.now() - started < MIN_FILL_MS) {
     return json(200, { ok: true });
   }
+
+  // Bot check, before anything is sent or pushed to Housecall Pro. Fails closed.
+  const turnstileToken = data['cf-turnstile-response'];
+  delete data['cf-turnstile-response'];
+  if (!(await turnstileOk(request, env, turnstileToken))) return json(403, { error: 'bot_check_failed' });
 
   const kind = FORM_NAMES[data.form] ? data.form : 'contact';
   const email = trimField(data.email);
