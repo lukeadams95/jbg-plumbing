@@ -5,6 +5,50 @@ import { adsLeadConversion } from './track';
 // lead through Resend. PUBLIC_FORM_ENDPOINT can override the endpoint.
 export const FORM_ENDPOINT: string = import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/submit';
 
+// Ad attribution: remember the ad click ID (gclid) and UTM source/medium/campaign from the landing URL in a
+// first-party cookie (90 days), so a lead that submits on a later page still carries them. Only values that are
+// present are sent; they go into the Housecall Pro note (functions/_lib/hcp.js). Falls back to the Google Ads
+// _gcl_aw cookie for the gclid.
+const ATTR_COOKIE = 'jbg_attr';
+const ATTR_KEYS = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign'] as const;
+const ATTR_DAYS = 90;
+const ATTR_VALUE_RE = /^[A-Za-z0-9._~+\-]{1,200}$/;
+function readCookie(name: string): string {
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? m[1] : '';
+}
+function loadAttribution(): Record<string, string> {
+  const out: Record<string, string> = {};
+  try {
+    new URLSearchParams(decodeURIComponent(readCookie(ATTR_COOKIE))).forEach((v, k) => {
+      if ((ATTR_KEYS as readonly string[]).includes(k) && ATTR_VALUE_RE.test(v)) out[k] = v;
+    });
+  } catch { /* ignore */ }
+  return out;
+}
+function captureAttribution(): Record<string, string> {
+  const cur = loadAttribution();
+  try {
+    const q = new URLSearchParams(location.search);
+    let changed = false;
+    for (const k of ATTR_KEYS) {
+      const v = (q.get(k) || '').trim();
+      if (v && ATTR_VALUE_RE.test(v) && cur[k] !== v) { cur[k] = v; changed = true; }
+    }
+    if (!cur.gclid) {
+      const g = decodeURIComponent(readCookie('_gcl_aw')).split('.').slice(2).join('.');
+      if (g && ATTR_VALUE_RE.test(g)) { cur.gclid = g; changed = true; }
+    }
+    if (changed) {
+      const days = cur.gclid ? ATTR_DAYS : 30;
+      document.cookie = ATTR_COOKIE + '=' + encodeURIComponent(new URLSearchParams(cur).toString()) +
+        '; max-age=' + days * 86400 + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    }
+  } catch { /* never block the page */ }
+  return cur;
+}
+captureAttribution();
+
 // Honeypot + fill-time spam checks (see functions/api/submit.js).
 const STARTED = Date.now();
 document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
@@ -114,6 +158,7 @@ export async function submitForm(kind: string, data: FormData, formEl?: HTMLForm
   data.set('page', location.pathname);
   data.set('_t', String(STARTED));
   data.delete('files'); // attachments are not emailed
+  for (const [k, v] of Object.entries(captureAttribution())) data.set(k, v); // gclid and UTM, only when present
   // Independent lead backup copy (fire-and-forget), before the /api/submit path. Honeypot-filled (bot) posts skipped.
   try {
     const bk: Record<string, string> = {};
