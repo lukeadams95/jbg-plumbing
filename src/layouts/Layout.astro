@@ -27,7 +27,9 @@ const ldJson = indexable ? pageSchema(page, canonical.href) : '';
 // Leave empty to ship no analytics tag.
 const GA_ID = 'G-JT80NKDX4D';
 const GA_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-// Only the live domain loads GA, so pages.dev staging and previews don't count.
+// CallRail swap.js: number swap and External Forms capture. Same live-host gate as GA.
+const CALLRAIL_SRC = 'https://cdn.callrail.com/companies/915462530/c18bbd662351e034082f/12/swap.js';
+// Only the live domain loads GA and CallRail, so pages.dev staging and previews don't count.
 const GA_HOSTS = ['bcsplumber.com'];
 ---
 <!doctype html>
@@ -64,9 +66,11 @@ const GA_HOSTS = ['bcsplumber.com'];
   {page === 'booked' || page === 'dispatch' || page === 'dispatchSent'
     ? <meta name="robots" content="noindex,nofollow" />
     : (noindex || page === 'thanks') && <meta name="robots" content="noindex" />}
-  {GA_ID && <script is:inline define:vars={{ GA_ID, GA_SRC, GA_HOSTS, AW_ID, CALL_LABEL, LEAD_LABEL, CALL_NUMBER, ADS_FALLBACK_MS }}>
+  {GA_ID && <script is:inline define:vars={{ GA_ID, GA_SRC, GA_HOSTS, AW_ID, CALL_LABEL, LEAD_LABEL, CALL_NUMBER, ADS_FALLBACK_MS, CALLRAIL_SRC }}>
     if (GA_HOSTS.includes(location.hostname)) {
       var s = document.createElement('script'); s.async = true; s.src = GA_SRC; document.head.appendChild(s);
+      // CallRail: async swap.js only on the live host (same gate as the Google tags above).
+      var cr = document.createElement('script'); cr.async = true; cr.src = CALLRAIL_SRC; document.head.appendChild(cr);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){ window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
