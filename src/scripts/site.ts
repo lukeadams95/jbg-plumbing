@@ -302,6 +302,9 @@ async function send(form: HTMLFormElement, kind: string) {
 $$<HTMLFormElement>('form[data-form]').forEach((form) => {
   const kind = form.dataset.form!;
   form.addEventListener('submit', async (e) => {
+    // Cancel the navigation only. CallRail swap.js External Forms listens for this
+    // submit as it bubbles and reads the fields then, so do not stopPropagation or
+    // stopImmediatePropagation, and do not hide or remove the form until send() resolves.
     e.preventDefault();
     if (kind === 'cta') {
       // CTA band form: native required-field validation, then an inline thank-you.
