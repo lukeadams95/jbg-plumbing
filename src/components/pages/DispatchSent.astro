@@ -26,6 +26,7 @@ interface Props { page: PageKey }
     if (typeof gtag !== 'function') return;
     gtag('event', 'form_lead', { method: 'hcp_dispatch', page_path: '/dispatch/', transport_type: 'beacon' });
     var a = window.JBG_ADS;
-    if (a && a.leadLabel) { if (a.start) a.start(); gtag('event', 'conversion', { send_to: a.id + '/' + a.leadLabel }); }
+    // Beacon matches the site-form conversion: the hit must survive if the visitor leaves immediately.
+    if (a && a.leadLabel) { if (a.start) a.start(); gtag('event', 'conversion', { send_to: a.id + '/' + a.leadLabel, transport_type: 'beacon' }); }
   })();
 </script>

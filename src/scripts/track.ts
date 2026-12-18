@@ -3,12 +3,12 @@ type Gtag = (...args: unknown[]) => void;
 const g = () => (window as unknown as { gtag?: Gtag }).gtag;
 const ads = () => (window as unknown as { JBG_ADS?: { id: string; leadLabel: string; start?: () => void } }).JBG_ADS;
 
-/** Ads website-lead conversion (site forms and /dispatch/ only). Sent once the Ads tag has a lead label (src/data/ads.ts LEAD_LABEL). */
+/** Site-form Ads lead conversion. Called from forms.ts only after /api/submit succeeds. Beacon so navigation to /thank-you/ cannot cancel the hit. */
 export function adsLeadConversion(): void {
   const gtag = g(); const a = ads();
   if (typeof gtag !== 'function' || !a || !a.leadLabel) return;
   if (a.start) a.start(); // make sure the Ads tag is configured before the conversion event
-  gtag('event', 'conversion', { send_to: a.id + '/' + a.leadLabel });
+  gtag('event', 'conversion', { send_to: a.id + '/' + a.leadLabel, transport_type: 'beacon' });
 }
 
 /** Shared with BookingConfirmed.astro: booking_complete fired in the last 15 minutes in this tab. */
