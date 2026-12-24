@@ -13,6 +13,7 @@ import { PILOT, isPilot } from '../data/pilot';
 import { AW_ID, CALL_LABEL, LEAD_LABEL, CALL_NUMBER, ADS_FALLBACK_MS } from '../data/ads';
 
 interface Props { page: PageKey; title?: string; description?: string; noindex?: boolean }
+const isPreviewBuild = Boolean(process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main');
 const { page, title, description, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title ?? pageTitle(page);
@@ -96,16 +97,9 @@ const GA_HOSTS = ['bcsplumber.com'];
       }
     }
   </script>}
-  <!-- Feedbucket review widget: staging site (jbg-plumbing.pages.dev) only. -->
-  <script is:inline type="text/javascript">
-    if (location.hostname === 'jbg-plumbing.pages.dev') {
-      (function(k) {
-        let s=document.createElement('script');s.defer=true;
-        s.src="https://cdn.feedbucket.app/assets/feedbucket.js";
-        s.dataset.feedbucket=k;document.head.appendChild(s);
-      })('55FCUYP4nZ7LB1xtff3j')
-    }
-  </script>
+  {isPreviewBuild && (
+    <script is:inline defer src="https://cdn.feedbucket.app/assets/feedbucket.js" data-feedbucket="55FCUYP4nZ7LB1xtff3j"></script>
+  )}
 </head>
 <body data-page={page}>
   <div style="font-family:'Lato',Helvetica,Arial,sans-serif;color:#3A3530;line-height:1.7">
