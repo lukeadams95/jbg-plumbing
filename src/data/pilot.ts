@@ -194,7 +194,7 @@ export const PILOT: Record<PilotKey, PilotPage> = {
     stepsTitle: 'How an expansion tank visit works',
     steps: [
       { title: 'Tell us what you notice', text: 'Phone us, book online or use the quick form. Dripping from the pressure relief valve, rust on the fittings or sweating on the tank are all worth mentioning.' },
-      { title: 'We inspect the tank and valves', text: 'We check the tank, the valves and the lines tied into your water heater to see whether the tank is waterlogged, a valve is failing or the setup needs to change.' },
+      { title: 'We inspect the tank and valves', text: 'We check the tank, the valves and the lines tied into your <a href="/services/water-heaters/">water heater</a> to see whether the tank is waterlogged, a valve is failing or the setup needs to change.' },
       { title: 'We repair or install', text: 'We fix the problem or install a new expansion tank matched to your water heater, then check the system pressure before we leave.' },
     ],
     reviewsTitle: 'What customers say about our water heater and tank work',
