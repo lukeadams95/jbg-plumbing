@@ -204,7 +204,7 @@ export function vals(page: PageKey) {
   const kidsOf = (l: string) => (nav.find((n) => n.label === l)?.kids ?? []).filter((k) => k.pe !== 'none');
   const fl = (label: string, href: string) => ({ label, href, fc: '#E6E0DA', fw: 500, fs: '15px', tt: 'none', ls: '0' });
   const footMenus = [
-    { title: 'Menu', links: [fl('Home', '/'), fl('Recent Projects', '/projects/'), fl('About Us', '/about-us/'), fl('Contact Us', '/contact-us/'), ...kidsOf('About Us').map((k) => fl(k.label, k.href)), fl('Reviews', '/reviews/')] },
+    { title: 'Menu', links: [fl('Home', '/'), fl('Recent Projects', '/projects/'), fl('About Us', '/about-us/'), fl('Contact Us', '/contact-us/'), ...kidsOf('About Us').map((k) => fl(k.label, k.href)), fl('Reviews', '/reviews/'), fl('Blog', '/blog/')] },
     { title: 'Commercial Plumbing', links: kidsOf('Services').map((k) => fl(k.label, k.href)) },
   ];
 
