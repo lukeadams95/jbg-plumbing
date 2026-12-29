@@ -30,6 +30,7 @@ export const TITLES: Record<PageKey, string> = {
   dispatchSent: 'Request Received | JBG Plumbing',
   plumberBryan: 'Plumber in Bryan, TX | 24/7 Emergency Plumbing | JBG Plumbing',
   plumberCollegeStation: 'Plumber in College Station, TX | 24/7 Emergency Plumbing | JBG Plumbing',
+  plumbingData: 'Bryan-College Station Plumbing Data: Busiest Months & Days | JBG Plumbing',
 };
 
 /** Meta descriptions (also used for og:description / twitter:description). */
@@ -58,6 +59,7 @@ export const DESCRIPTIONS: Partial<Record<PageKey, string>> = {
   blog: 'Plumbing tips and how-tos for homes and businesses in Bryan and College Station from JBG Plumbing\'s licensed plumbers. Questions? Call (979) 777-4420.',
   plumberBryan: 'Need a plumber in Bryan, TX? JBG Plumbing serves homes and businesses across Bryan and Brazos County with water heaters, leaks, drains, sewer lines and 24/7 emergency service.',
   plumberCollegeStation: 'Need a plumber in College Station, TX? JBG Plumbing is based here and handles water heaters, slab leaks, drains, sewer lines, commercial work and 24/7 emergencies.',
+  plumbingData: 'Six years of JBG Plumbing job data for Bryan and College Station: busiest months and days, after-hours jobs, winter storm spikes and how far ahead jobs are scheduled.',
 };
 
 export const pageTitle = (p: PageKey) => TITLES[p];
