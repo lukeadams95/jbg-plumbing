@@ -8,10 +8,9 @@ import Dispatch from '../components/pages/Dispatch.astro';
 import DispatchSent from '../components/pages/DispatchSent.astro';
 import PlumberBryan from '../components/pages/PlumberBryan.astro';
 import PlumberCollegeStation from '../components/pages/PlumberCollegeStation.astro';
-import PlumbingData from '../components/pages/PlumbingData.astro';
 import { DESCRIPTIONS } from '../data/meta';
 
-const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch, dispatchSent: DispatchSent, plumberBryan: PlumberBryan, plumberCollegeStation: PlumberCollegeStation, plumbingData: PlumbingData };
+const PAGE_COMPONENTS = { ...GENERATED, booked: BookingConfirmed, blog: Blog, dispatch: Dispatch, dispatchSent: DispatchSent, plumberBryan: PlumberBryan, plumberCollegeStation: PlumberCollegeStation };
 
 export function getStaticPaths() {
   return (Object.entries(PAGE_PATH) as [PageKey, string][]).map(([page, path]) => ({
