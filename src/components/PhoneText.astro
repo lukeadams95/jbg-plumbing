@@ -1,0 +1,10 @@
+---
+// Renders text and turns the displayed JBG phone number into a tel: link. Wording stays the same.
+interface Props { text: string }
+const { text } = Astro.props;
+const PHONE = '(979) 777-4420';
+const parts = text.split(PHONE);
+---
+{parts.map((part, i) => (
+  <Fragment>{part}{i < parts.length - 1 && <a href="tel:9797774420">{PHONE}</a>}</Fragment>
+))}
